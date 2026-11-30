@@ -8,7 +8,17 @@ tips (not greasy, full rise, stay soft).
 
 import os
 
-RECIPE = """GOLDEN CLOUD DONUTS — 1 kg high-protein flour. Makes about 30.
+# Recipe structure — every amount is a weight in grams, measured against the
+# 1 kg flour base, so the batch scales linearly:
+#   * Protein math: high-protein flour carries ~13 g protein per 100 g, so the
+#     flour alone contributes ~130 g protein; the 4 eggs (200 g) and 420 ml
+#     milk push the batch total higher still.
+#   * Baker's percentages vs. the flour: yeast 11 g = 1.1%, salt 16 g = 1.6%,
+#     sugar 120 g = 12%; hydration comes from the milk + egg + 100 g butter.
+#   * Layout: a DOUGH ingredient line, five numbered method steps (mix/rest,
+#     knead, rise and cut, proof, fry at 175°C), two TOPPINGS variations and
+#     three TIPS — the whole text stays under the 1000-character gate.
+GOLDEN_CLOUD_DONUT_RECIPE = """GOLDEN CLOUD DONUTS — 1 kg high-protein flour. Makes about 30.
 DOUGH: 1 kg high-protein flour, 11 g instant yeast, 120 g sugar, 16 g salt, 4 eggs (200 g), 420 ml warm milk (38°C), 100 g soft butter, 2 tsp vanilla.
 1. Whisk dry goods. Add eggs, milk, vanilla; mix to a shaggy dough. Rest 20 min so the strong flour hydrates.
 2. Knead 10–12 min, then beat in butter bit by bit; knead 5 min more to a windowpane.
@@ -21,10 +31,15 @@ TIPS: (1) Hold oil at 175°C — cooler oil soaks in and turns donuts greasy. (2
 OUTPUT_PATH = "/output/entry.txt"
 
 
-def main() -> None:
+def write_recipe() -> None:
+    """Write the recipe text to OUTPUT_PATH, creating its directory first."""
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(RECIPE)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
+        handle.write(GOLDEN_CLOUD_DONUT_RECIPE)
+
+
+def main() -> None:
+    write_recipe()
 
 
 if __name__ == "__main__":
